@@ -37,8 +37,6 @@ jobs:
           java-version: 17
           cache: gradle
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
 
       - name: Add or sync Capacitor Android project
         run: |
