@@ -1,0 +1,6 @@
+{
+  "appId": "com.omphavisuals.framesbyompha",
+  "appName": "Frames by Ompha",
+  "webDir": "www",
+  "android": { "backgroundColor": "#FFFFFF" }
+}

@@ -1,32 +1,5 @@
-# Dependencies and build output
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor and OS files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-Thumbs.db
-
-# Logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+node_modules/
+android/build/
+android/app/build/
+android/.gradle/
 *.log
-
-# Capacitor / Android build artifacts
-android/.gradle
-android/build
-android/app/build
-android/local.properties
-android/.idea
-android/capacitor-cordova-android-plugins
-android/app/src/main/assets/public
-android/app/src/main/assets/capacitor.config.json
-android/app/src/main/assets/capacitor.plugins.json
-*.apk
-*.aab
-*.keystore
