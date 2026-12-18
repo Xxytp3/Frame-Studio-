@@ -9,61 +9,60 @@
 </head>
 <body>
 <div id="app">
+  <div class="aura" id="aura"><i></i><i></i><i></i></div>
   <header class="top">
     <img class="brand" src="img/ompha-logo-black-on-white.png" alt="OmphaVisuals">
     <h1 id="title">Frames</h1>
     <button id="btnExport" class="btn dark" hidden>Export</button>
   </header>
-
   <main>
-    <!-- GRID -->
     <section id="v-grid" class="view on">
       <div class="chips" id="chips"></div>
       <div class="masonry" id="masonry"></div>
     </section>
-
-    <!-- EDITOR -->
     <section id="v-edit" class="view">
-      <div class="stage"><canvas id="cv"></canvas></div>
-      <div class="panel">
-        <div class="tabs" id="etabs">
-          <button data-t="info" class="on">Info</button>
-          <button data-t="style">Style</button>
-          <button data-t="logo">Logo</button>
-          <button data-t="export">Export</button>
+      <div id="editEmpty" class="empty" hidden>No photos yet.<br>Pick up to 10 photos and edit each one.<br><button class="btn dark" id="emptyPick">Pick photos</button></div>
+      <div id="editBody">
+        <div class="stage"><canvas id="cv"></canvas><span class="cnt" id="cnt"></span><button class="nv l" id="prev">‹</button><button class="nv r" id="next">›</button></div>
+        <div class="thumbs" id="thumbs"></div>
+        <div class="bar"><button class="btn dark" id="batchBtn">Batch edit → all</button><button class="btn" id="expAll">Export all</button></div>
+        <div class="panel">
+          <div class="tabs" id="etabs">
+            <button data-t="tpl" class="on">Frame</button><button data-t="info">Info</button><button data-t="text">Text</button><button data-t="ratio">Ratio</button><button data-t="style">Style</button><button data-t="logo">Logo</button><button data-t="batch">Batch</button><button data-t="export">Export</button>
+          </div>
+          <div id="ep"></div>
         </div>
-        <div id="ep"></div>
       </div>
     </section>
-
-    <!-- COLLAGE -->
     <section id="v-collage" class="view">
       <div class="stage"><canvas id="cvc"></canvas></div>
       <div class="panel" id="cp"></div>
     </section>
-
-    <!-- SETTINGS -->
-    <section id="v-me" class="view">
-      <div class="panel pad" id="mp"></div>
-    </section>
+    <section id="v-me" class="view"><div class="panel pad" id="mp"></div></section>
   </main>
-
+  <div id="builder">
+    <div class="sheetbar"><button class="btn sm" id="bCancel">Cancel</button><b>Make your frame</b><button class="btn sm dark" id="bSave">Save</button></div>
+    <div class="stage"><canvas id="cvb"></canvas></div>
+    <div class="bp" id="bp"></div>
+  </div>
   <nav class="dock">
     <div class="pill">
-      <button data-v="grid" class="on" aria-label="Templates"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg><span>Grid</span></button>
-      <button data-v="edit" aria-label="Edit"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg><span>Edit</span></button>
-      <button data-v="collage" aria-label="Collage"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg><span>Collage</span></button>
-      <button data-v="me" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Me</span></button>
+      <button data-v="grid" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg><span>Grid</span></button>
+      <button data-v="edit"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg><span>Edit</span></button>
+      <button data-v="collage"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg><span>Collage</span></button>
+      <button data-v="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Me</span></button>
     </div>
-    <button id="fab" aria-label="Pick photo"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+    <button id="fab" aria-label="Pick photos"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b id="fabn" hidden></b></button>
   </nav>
-  <input type="file" id="file" accept="image/*" hidden>
+  <input type="file" id="file" accept="image/*" multiple hidden>
   <input type="file" id="files" accept="image/*" multiple hidden>
   <div id="toast"></div>
 </div>
 <script src="js/logos.js"></script>
 <script src="js/exif.js"></script>
 <script src="js/templates.js"></script>
+<script src="js/templates2.js"></script>
+<script src="js/templates3.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

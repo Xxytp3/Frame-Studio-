@@ -1,6 +1,6 @@
 {
   "name": "frames-by-ompha",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Frames by Ompha - EXIF frame and collage editor",
   "scripts": {

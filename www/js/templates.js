@@ -4,7 +4,7 @@
   const FONT = 'Inter, system-ui, Roboto, Arial, sans-serif', SERIF = 'Georgia, "Times New Roman", serif';
   const dim = (img, w) => w * img.height / img.width;
   const line = (d) => [d.focal && d.focal + 'mm', d.f && 'f/' + d.f, d.shutter && d.shutter + 's', d.iso && 'ISO ' + d.iso].filter(Boolean).join('   ');
-  const cam = (d) => d.model || d.make || 'Camera';
+  const cam = (d) => d.model || d.make || (d.nocam ? '' : 'Camera');
   function rr(c, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
   function pic(c, img, x, y, w, h, r) { c.save(); rr(c, x, y, w, h, r || 0); c.clip(); c.drawImage(img, x, y, w, h); c.restore(); }
   function tx(c, s, x, y, size, o = {}) { c.font = `${o.w || 500} ${size}px ${o.f || FONT}`; c.fillStyle = o.c || '#111'; c.textAlign = o.a || 'left'; c.textBaseline = o.b || 'alphabetic'; if ('letterSpacing' in c) c.letterSpacing = (o.s || 0) + 'px'; c.fillText(s, x, y); if ('letterSpacing' in c) c.letterSpacing = '0px'; }
@@ -81,14 +81,14 @@
     c.strokeStyle = '#d8d3c8'; c.lineWidth = 2; c.strokeRect(p - 14, p - 14, pw + 28, ph + 28); pic(c, img, p, p, pw, ph, 0);
     tx(c, (d.title || cam(d)).toUpperCase(), p, p + ph + 90, 24, { w: 600, s: 6, c: '#222' }); tx(c, [d.author, d.date].filter(Boolean).join(' · '), p, p + ph + 130, 22, { f: SERIF, c: '#777' }); tx(c, line(d), W - p, p + ph + 90, 22, { a: 'right', c: '#777', s: 2 });
   });
-  add('mag', 'Cover Story', 'Editorial', (cv, img, d, o) => {
+  add('mag', 'Cover Story', 'Magazine', (cv, img, d, o) => {
     const ph = W * 1.25, c = setup(cv, W, ph, '#000'); const s = Math.max(W / img.width, ph / img.height); c.drawImage(img, (W - img.width * s) / 2, (ph - img.height * s) / 2, img.width * s, img.height * s);
     let g = c.createLinearGradient(0, 0, 0, 380); g.addColorStop(0, '#000a'); g.addColorStop(1, '#0000'); c.fillStyle = g; c.fillRect(0, 0, W, 380);
     g = c.createLinearGradient(0, ph - 360, 0, ph); g.addColorStop(0, '#0000'); g.addColorStop(1, '#000b'); c.fillStyle = g; c.fillRect(0, ph - 360, W, 360);
     tx(c, (d.title || d.author || 'FRAMES').toUpperCase(), W / 2, 220, 190, { a: 'center', f: SERIF, c: '#fff', w: 400, s: 10 });
     tx(c, cam(d).toUpperCase(), 70, ph - 120, 28, { c: '#fff', w: 700, s: 4 }); tx(c, line(d), 70, ph - 70, 26, { c: '#fffc' }); lg(c, d, true, W - 70, ph - 140, 66, 'right');
   });
-  add('swatch', 'Colorwalk', 'Editorial', (cv, img, d, o) => {
+  add('swatch', 'Colorwalk', 'Swatch', (cv, img, d, o) => {
     const p = 56 * o.pad, pw = W - p * 2, ph = dim(img, pw), c = setup(cv, W, p + ph + 330, o.bg || '#fff'); pic(c, img, p, p, pw, ph, o.radius * 30);
     const pal = palette(img, 5), sw = (pw - 4 * 14) / 5; pal.forEach((col, i) => { c.fillStyle = col; rr(c, p + i * (sw + 14), p + ph + 36, sw, 96, 16); c.fill(); });
     tx(c, cam(d), p, p + ph + 220, 40, { w: 700 }); tx(c, line(d), p, p + ph + 270, 26, { c: '#777' }); lg(c, d, false, W - p, p + ph + 186, 62, 'right');
@@ -104,7 +104,8 @@
     if (logo(d, false)) lg(c, d, false, W - strip / 2 - 36, p, 72, 'left');
   });
   window.TEMPLATES = T;
-  window.CATS = ['All', 'Classic', 'Film', 'Modern', 'Editorial', 'Minimal'];
+  window.CATS = ['All', 'Classic', 'Minimal', 'Modern', 'Swatch', 'Film', 'Ticket', 'Magazine', 'Fun', 'My Frames'];
+  window.TK = { W, FONT, SERIF, dim, line, cam, rr, pic, tx, logo, lg, blurBg, setup, palette, add, T };
   window.setScale = (s) => { S = s; };
   window.drawTemplate = (t, cv, img, d, o, s) => { S = s || 1; try { t.draw(cv, img, d, o || { pad: 1, radius: .4 }); } finally { S = 1; } };
   window.TPL_W = W;
